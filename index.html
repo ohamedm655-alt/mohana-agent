@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mohana-agent — a small tool-using agent harness</title>
+<meta name="description" content="A small tool-using agent harness in plain JavaScript: one JSON step per model call, three local tools, a hard step limit, a visible trace, and nothing written without a tap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a0b0d;--panel:#121417;--line:#242a30;--ink:#eef1f4;--dim:#93a0aa;--accent:#5eead4}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(800px 420px at 78% -8%, rgba(94,234,212,.13), transparent 62%),var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.6}
+  .wrap{max-width:880px;margin:0 auto;padding:64px 24px 80px}
+  .tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px solid #1f3b39;background:#0d1a19;border-radius:999px;padding:5px 12px;margin-bottom:22px}
+  h1{font-size:clamp(32px,5vw,46px);line-height:1.12;margin:0 0 16px;letter-spacing:-.4px}
+  .lede{font-size:18px;color:var(--dim);margin:0 0 32px;max-width:56ch}
+  pre{background:#0f1214;border:1px solid var(--line);border-radius:14px;padding:18px 20px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.65;color:#d7e0e6;margin:0 0 10px}
+  pre .c{color:#6b7a85}
+  pre .g{color:var(--accent)}
+  .hint{font-size:13.5px;color:#6f7d87;margin:0 0 40px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 44px}
+  @media (max-width:720px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h3{margin:0 0 6px;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);font-family:'JetBrains Mono',monospace;font-weight:600}
+  .card p{margin:0;font-size:14.5px;color:#b9c4cc}
+  .links{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:44px}
+  a.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;padding:12px 18px;border-radius:11px;border:1px solid var(--line);color:var(--ink);background:var(--panel)}
+  a.btn:hover{border-color:#2f4a48}
+  a.btn.primary{background:var(--accent);color:#06201d;border-color:transparent}
+  .notes{border-top:1px solid var(--line);padding-top:26px;font-size:14.5px;color:var(--dim)}
+  .notes h2{font-size:15px;color:var(--ink);margin:0 0 10px}
+  .notes ul{margin:0;padding-inline-start:20px}
+  .notes li{margin:6px 0}
+  code{font-family:'JetBrains Mono',monospace;font-size:13px;background:#161a1e;border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:#cfe9e4}
+  footer{margin-top:40px;font-size:13px;color:#63707a}
+  footer a{color:#93a0aa;text-decoration:none}
+  footer a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">MIT · Node 18+ · no dependencies</span>
+  <h1>mohana-agent</h1>
+  <p class="lede">A small tool-using agent harness in plain JavaScript. The model plans, the harness runs one step at a time with a fixed set of local tools, every step is visible as it happens, and nothing gets written without a separate tap.</p>
+
+  <pre><span class="c"># clone, then run it against any OpenAI-compatible endpoint</span>
+git clone https://github.com/ohamedm655-alt/mohana-agent.git
+cd mohana-agent
+
+export MOHANA_BASE_URL="https://generativelanguage.googleapis.com/v1beta/openai"
+export MOHANA_API_KEY="your-key"
+export MOHANA_MODEL="gemini-3.5-flash-lite"
+
+node cli.mjs "احسبلي تاريخ بعد 14 يوم من النهاردة"
+
+<span class="c">[1/6] calc · today + 14 days</span>
+<span class="g">   → 2026-12-31</span>
+
+<span class="g">بعد 14 يوم من النهاردة هو 2026-12-31.</span></pre>
+  <p class="hint">One command to run it. Tests need no key and no network: <code>npm test</code> runs the whole suite against a local mock provider.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>One step per call</h3>
+      <p>The model answers with a single JSON step; the harness parses it, runs the tool, and feeds the result back. No native function calling needed.</p>
+    </div>
+    <div class="card">
+      <h3>Three tools, hard cap</h3>
+      <p><code>calc</code>, <code>notebook.read</code>, <code>notebook.save</code>. Six steps by default and a stop switch checked before each one.</p>
+    </div>
+    <div class="card">
+      <h3>Nothing writes itself</h3>
+      <p>A card is prepared, never saved. The commit is a separate call the person makes. The notebook is only read when the consent gate says yes.</p>
+    </div>
+  </div>
+
+  <div class="links">
+    <a class="btn primary" href="https://github.com/ohamedm655-alt/mohana-agent">Source on GitHub</a>
+    <a class="btn" href="https://github.com/ohamedm655-alt/mohana-agent#readme">README</a>
+    <a class="btn" href="https://github.com/ohamedm655-alt/mohana-agent/blob/main/README.ar.md">اقرأ بالعربي</a>
+    <a class="btn" href="https://github.com/ohamedm655-alt/mohana-agent/blob/main/SECURITY.md">SECURITY.md</a>
+  </div>
+
+  <div class="notes">
+    <h2>What this is, honestly</h2>
+    <ul>
+      <li>The whole loop is <code>harness/agent.mjs</code>, plus three tools and one provider client. It is meant to be read, not trusted blindly.</li>
+      <li>Not a sandbox and not audited. The harness runs with the permissions of the process that started it, and the model can be wrong. The visible trace is what lets you catch it.</li>
+      <li>Prompt injection is not solved here. The small tool list and the tap requirement limit the damage; they do not remove the risk.</li>
+      <li>MIT licensed. See <a href="https://github.com/ohamedm655-alt/mohana-agent/blob/main/SECURITY.md">SECURITY.md</a> for what it protects and what it does not.</li>
+    </ul>
+  </div>
+
+  <footer>MIT License · Moha Jay · <a href="https://github.com/ohamedm655-alt/mohana-agent">github.com/ohamedm655-alt/mohana-agent</a></footer>
+</div>
+</body>
+</html>

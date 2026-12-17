@@ -1,0 +1,14 @@
+{
+  "name": "mohana-agent",
+  "version": "0.1.0",
+  "description": "A small tool-using agent harness: one JSON step per model call, three local tools, a hard step limit, a visible trace, and nothing that writes without a tap.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node cli.mjs",
+    "test": "node test/run-tests.mjs"
+  },
+  "bin": { "mohana-agent": "./cli.mjs" },
+  "files": ["harness/", "cli.mjs", "README.md", "README.ar.md", "LICENSE", "CONTRIBUTING.md"]
+}

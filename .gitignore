@@ -1,0 +1,7 @@
+node_modules/
+.mohana/
+.env
+*.apk
+*.jks
+*.keystore
+.DS_Store
